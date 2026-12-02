@@ -25,6 +25,45 @@
   background: linear-gradient(135deg, var(--accent-light) 0%, var(--bg) 100%);
   border-bottom: 1px solid var(--border);
 
+
+  .billing-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 32px;
+    background: var(--bg-elevated);
+    border-radius: var(--radius-full);
+    padding: 4px;
+    border: 1px solid var(--border);
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+
+    .billing-tab {
+      flex: 1;
+      padding: 8px 16px;
+      border: none;
+      border-radius: var(--radius-full);
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: center;
+
+      &:hover {
+        color: var(--text-primary);
+      }
+
+      &.active {
+        background: var(--accent);
+        color: white;
+        box-shadow: var(--shadow-sm);
+      }
+    }
+  }
+
   .plan-badge {
     display: inline-block;
     padding: 4px 14px;
@@ -509,13 +548,25 @@
 }
 
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-6px); }
-  75% { transform: translateX(6px); }
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-6px);
+  }
+
+  75% {
+    transform: translateX(6px);
+  }
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (max-width: 480px) {

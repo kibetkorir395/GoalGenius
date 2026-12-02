@@ -2,15 +2,15 @@ import { useState } from 'react';
 import { FiCreditCard } from 'react-icons/fi';
 import Swal from 'sweetalert2';
 
-const KORAPAY_SECRET_KEY = "sk_live_QSCFYWDHaEL8Yv3V4JA49G7vm2muVRHxAiBhuhgP";
+const KORAPAY_SECRET_KEY = import.meta.env.VITE_KORAPAY_SECRET_KEY;
 const KORAPAY_API_URL = "https://api.korapay.com/merchant/api/v1/charges/initialize";
 
-const KoraPay = ({ 
-  user, 
-  plan, 
-  convertedPrice, 
-  symbol, 
-  subscription, 
+const KoraPay = ({
+  user,
+  plan,
+  convertedPrice,
+  symbol,
+  subscription,
   onSuccess,
   processing,
   setProcessing
@@ -56,16 +56,16 @@ const KoraPay = ({
     try {
       const reference = generateReference();
       const currentUrl = window.location.href.split('?')[0];
-      
+
       // Get the correct converted amount
       const amountToPay = convertedPrice || plan.convertedPrice || plan.price;
-      
+
       // Determine currency based on symbol
       const payCurrency = (subscription?.currency || symbol) === '₦' ? 'NGN' : 'KES';
-      
+
       // Round the amount for payment processing
       const finalAmount = Math.round(Number(amountToPay));
-      
+
       const paymentData = {
         amount: finalAmount,
         redirect_url: `${currentUrl}?reference=${reference}`,
@@ -115,14 +115,14 @@ const KoraPay = ({
 
   return (
     <div className='kora-form'>
-      {error && (
+      {/*error && (
         <div className='error-message'>
           <span className='error-icon'>⚠️</span>
           {error}
         </div>
-      )}
+      )*/}
       <p className='input-hint'>
-        Pay securely with M-Pesa, card, or bank transfer via Kora. 
+        Pay securely with M-Pesa, card, or bank transfer via Kora.
         You will be redirected to complete your payment.
       </p>
       <p className='payment-amount'>

@@ -92,7 +92,7 @@ export default function Tips() {
 
     const daysElapsed = Math.floor((todayDate - startOfYear) / 86400000) + 1;
 
-    console.log(daysElapsed); // 327 (for Nov 23, 2026)
+    //console.log(daysElapsed); // 327 (for Nov 23, 2026)
 
     for (let i = 0; i < daysElapsed; i++) {
       const d = new Date(today);

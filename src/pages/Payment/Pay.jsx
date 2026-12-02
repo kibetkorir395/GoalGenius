@@ -46,29 +46,6 @@ export default function Pay() {
   const [convertedPrice, setConvertedPrice] = useState(0);
   const { symbol, currency, convertPrice } = useCurrency();
 
-  useEffect(() => {
-    if (location.state?.subscription) {
-      setPlan(location.state.subscription);
-      setSubscription(location.state.subscription);
-    } else {
-      setPlan(subscription);
-    }
-
-    switch (currency) {
-      case 'KES':
-        setPaymentMethod('mpesa')
-        //setPaymentMethod('kora')
-        break;
-      case 'NGN':
-        setPaymentMethod('kora')
-        break;
-      default:
-        setPaymentMethod('flutterwave')
-        break;
-    }
-  }, [location, subscription]);
-
-
   // Set initial plan and converted price
   useEffect(() => {
     let selectedPlan;
@@ -90,8 +67,20 @@ export default function Pay() {
 
     setConvertedPrice(converted);
     setSubscription(selectedPlan);
-  }, [location.state?.subscription]);
 
+    switch (currency) {
+      case 'KES':
+        setPaymentMethod('mpesa')
+        //setPaymentMethod('kora')
+        break;
+      case 'NGN':
+        setPaymentMethod('kora')
+        break;
+      default:
+        setPaymentMethod('flutterwave')
+        break;
+    }
+  }, [/*location.state?.subscription*/]);
 
   //or
   /*useEffect(() => {
@@ -212,11 +201,21 @@ export default function Pay() {
       <div className='pay-section'>
         <AppHelmet title={'Subscription'} />
         <ScrollToTop />
-
         <div className='pay-card'>
           {/* Plan Header */}
           <div className='plan-header'>
-            <div className='plan-badge'>{plan?.plan}</div>
+            <div className='billing-tabs'>
+              {pricings.map((p) => (
+                <button
+                  key={p.billing}
+                  className={`billing-tab ${plan?.billing === p.billing ? 'active' : ''}`}
+                  onClick={() => setPlan(p)}
+                >
+                  {p.billing === 'Day' ? 'Daily' : p.billing === 'Week' ? 'Weekly' : 'Monthly'}
+                </button>
+              ))}
+            </div>
+            {/*<div className='plan-badge'>{plan?.plan}</div>*/}
             <h2 className='plan-title'>Upgrade to {plan?.plan || 'Premium'} Plan</h2>
             <p className='plan-desc'>{plan?.title || 'Get access to premium features'}</p>
             <div className='plan-price'>

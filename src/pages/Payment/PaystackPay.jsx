@@ -3,13 +3,13 @@ import { FiSmartphone } from 'react-icons/fi';
 import { PaymentApiService } from '../../services/PaymentApiService';
 import { formatPhone } from '../../utils/paymentUtils';
 
-const PaystackPay = ({ 
-  user, 
-  plan, 
-  onSuccess, 
-  onError, 
+const PaystackPay = ({
+  user,
+  plan,
+  onSuccess,
+  onError,
   setProcessing,
-  processing 
+  processing
 }) => {
   const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState('');
@@ -46,7 +46,7 @@ const PaystackPay = ({
     setProcessing(true);
     setAwaitingOtp(false);
     setOtp('');
-    
+
     try {
       const data = await PaymentApiService.initialize({
         email: user?.email,
@@ -139,18 +139,18 @@ const PaystackPay = ({
 
   return (
     <div className='mpesa-form'>
-      {error && (
+      {/*error && (
         <div className='error-message'>
           <span className='error-icon'>⚠️</span>
           {error}
-          {/*error.includes('timed out') && (
-            <button onClick={handleMpesa} className='retry-btn'>
-              Try Again
-            </button>
-          )*/}
+          //{error.includes('timed out') && (
+          //  <button onClick={handleMpesa} className='retry-btn'>
+          //    Try Again
+          //  </button>
+          //)}
         </div>
-      )}
-      
+      )*/}
+
       {!awaitingOtp /*&& step === 0*/ && (
         <>
           <label className='input-label'>Phone Number</label>
@@ -163,7 +163,7 @@ const PaystackPay = ({
               onChange={(e) => setPhone(formatPhone(e.target.value))}
               className='input-field'
               maxLength={10}
-              //disabled={processing}
+            //disabled={processing}
             />
           </div>
           <p className='input-hint'>Enter your M-Pesa registered number</p>
@@ -193,26 +193,26 @@ const PaystackPay = ({
             onChange={(e) => setOtp(e.target.value)}//setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
             className='input-field'
             maxLength={6}
-            /*disabled={processing}
-            autoFocus*/
+          /*disabled={processing}
+          autoFocus*/
           />
           <p className='input-hint'>A one-time code was sent to your phone to authorize this payment.</p>
-          
+
           {/*<div className='otp-actions'>*/}
-            <button
-              className='btn pay-btn'
-              onClick={handleSubmitOtp}
-              disabled={processing}//{processing || !otp}
-            >
-              {processing ? (
-                <span className='spinner'>Verifying...</span>
-              ) : (
-                <>
-                  <FiSmartphone /> Submit OTP
-                </>
-              )}
-            </button>
-            {/*<button
+          <button
+            className='btn pay-btn'
+            onClick={handleSubmitOtp}
+            disabled={processing}//{processing || !otp}
+          >
+            {processing ? (
+              <span className='spinner'>Verifying...</span>
+            ) : (
+              <>
+                <FiSmartphone /> Submit OTP
+              </>
+            )}
+          </button>
+          {/*<button
               className='btn cancel-btn'
               onClick={handleCancel}
               disabled={processing}
@@ -228,7 +228,7 @@ const PaystackPay = ({
           </p>*/}
         </>
       )}
-      
+
       {/*step === 1 && !awaitingOtp && (
         <div className='processing-indicator'>
           <div className='processing-spinner-small'></div>

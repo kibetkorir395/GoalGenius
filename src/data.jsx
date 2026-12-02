@@ -11,7 +11,7 @@ export const pricings = [
     plan: "Daily",
     billing: "Day",
     title: "Full access to daily predictions",
-    price: 200,
+    price: 250,
     features: [
       "Daily match predictions",
       "Expert Betting Tips",
@@ -24,7 +24,7 @@ export const pricings = [
     plan: "Weekly",
     billing: "Week",
     title: "Exclusive weekly access to expert tips",
-    price: 700,
+    price: 800,
     features: [
       "8+ odds daily",
       "7 Days VIP Tips",
@@ -37,14 +37,14 @@ export const pricings = [
     plan: "Monthly",
     billing: "Month",
     title: "Comprehensive predictions for dedicated fans",
-    price: 2000,
+    price: 2500,
     features: [
       "8+ odds per day",
       "Priority Customer Support",
       "VIP Tips Access For 30 Days Tips",
     ],
     color: "#0A6847",
-  },
+  }
 ];
 
 export const faqs = [
