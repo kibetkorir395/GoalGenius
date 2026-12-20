@@ -1,24 +1,24 @@
 import { useState, useEffect } from 'react';
-import { } from 'flutterwave-react-v3';
+import { useFlutterwave, closePaymentModal } from 'flutterwave-react-v3';
 import Swal from 'sweetalert2';
 
-const FlutterwavePay = ({ 
-  user, 
-  plan, 
-  convertedPrice, 
-  symbol, 
+const FlutterwavePay = ({
+  user,
+  plan,
+  convertedPrice,
+  symbol,
   currency,
   onSuccess,
   processing,
-  setProcessing 
+  setProcessing
 }) => {
   const [error, setError] = useState(null);
 
   const getPaymentConfig = () => {
-    
+
     // Get the amount
     const amount = convertedPrice || plan?.convertedPrice || plan?.price || 0;
-    
+
     // Generate transaction reference
     const tx_ref = `fw-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`;
 
@@ -56,7 +56,7 @@ const FlutterwavePay = ({
 
     handleFlutterPayment({
       callback: async (response) => {
-        
+
         if (response.status === 'successful') {
           setProcessing(false);
           Swal.fire({
@@ -88,7 +88,7 @@ const FlutterwavePay = ({
     const status = urlParams.get('status');
     const tx_ref = urlParams.get('tx_ref');
     const transaction_id = urlParams.get('transaction_id');
-    
+
     if (status === 'successful' && tx_ref) {
       // Verify the transaction
       verifyFlutterwaveTransaction(tx_ref, transaction_id);
@@ -97,7 +97,7 @@ const FlutterwavePay = ({
 
   const verifyFlutterwaveTransaction = async (tx_ref, transaction_id) => {
     setProcessing(true);
-    
+
     Swal.fire({
       title: "Verifying Payment",
       text: "Please wait...",
@@ -110,14 +110,14 @@ const FlutterwavePay = ({
       // You should verify the transaction on your backend
       // For now, we'll simulate verification
       // In production, call your backend API to verify
-      
+
       // Simulate verification
       setTimeout(async () => {
         Swal.close();
         await onSuccess();
         setProcessing(false);
       }, 2000);
-      
+
       // Clean URL
       window.history.replaceState({}, document.title, window.location.pathname);
     } catch (error) {
@@ -142,11 +142,11 @@ const FlutterwavePay = ({
           {error}
         </div>
       )}
-      
+
       <p className='input-hint'>
         Pay securely with card, mobile money, or bank transfer via Flutterwave.
       </p>
-      
+
       <div className='payment-details'>
         <div className='detail-row'>
           <span>Plan:</span>
@@ -175,14 +175,14 @@ const FlutterwavePay = ({
           <span className='spinner'>Processing...</span>
         ) : (
           <>
-            <svg 
-              className='fw-icon' 
-              viewBox="0 0 24 24" 
-              width="20" 
+            <svg
+              className='fw-icon'
+              viewBox="0 0 24 24"
+              width="20"
               height="20"
             >
-              <path 
-                fill="currentColor" 
+              <path
+                fill="currentColor"
                 d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"
               />
             </svg>
