@@ -233,9 +233,9 @@ const PaystackPay = ({
         <div className='processing-indicator'>
           <div className='processing-spinner-small'></div>
           <p>Check your phone—enter your M-Pesa PIN to finish paying KES {plan.price}.</p>
-          {/*<button onClick={handleCancel} className='cancel-btn small btn'>
+          <button onClick={handleCancel} className='cancel-btn btn-small'>
             Cancel
-          </button>*/}
+          </button>
         </div>
       )}
     </div>
