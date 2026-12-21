@@ -18,24 +18,24 @@ const PaystackPay = ({
   const [error, setError] = useState(null);
   const pollRef = useRef(null);
   const referenceRef = useRef(null);
-  //const isCancelledRef = useRef(false);
+  const isCancelledRef = useRef(false);
 
   useEffect(() => {
     return () => {
       //isCancelledRef.current = true;
       if (pollRef.current) {
-        pollRef.current.cancel();
+        //pollRef.current.cancel();
         //pollRef.current = null;
       }
     };
   }, []);
 
-  /*const cleanupPolling = () => {
+  const cleanupPolling = () => {
     if (pollRef.current) {
       pollRef.current.cancel();
       pollRef.current = null;
     }
-  };*/
+  };
 
   const handleMpesa = async () => {
     if (!phone) {
@@ -65,37 +65,37 @@ const PaystackPay = ({
 
 
       // Clean up any existing polling
-      //cleanupPolling();
+      cleanupPolling();
 
       pollRef.current = PaymentApiService.pollTransaction(
         data.reference,
         async () => {
-          //if (isCancelledRef.current) return;
+          if (isCancelledRef.current) return;
           setProcessing(false);
-          //setAwaitingOtp(false);
-          //cleanupPolling();
+          setAwaitingOtp(false);
+          cleanupPolling();
           await onSuccess();
         },
         (err) => {
-          //if (isCancelledRef.current) return;
+          if (isCancelledRef.current) return;
           setProcessing(false);
           setStep(0);
           setError(err?.timeout ? 'Payment timed out. Please check your transaction status.' : (err?.message || 'Payment failed. Please try again.'));
-          //cleanupPolling();
+          cleanupPolling();
           if (onError) onError(err);
         },
         (reference) => {
-          //if (isCancelledRef.current) return;
+          if (isCancelledRef.current) return;
           setAwaitingOtp(true);
           setProcessing(false);
         }
       );
     } catch (e) {
-      //if (isCancelledRef.current) return;
+      if (isCancelledRef.current) return;
       setProcessing(false);
-      //setStep(0);
+      setStep(0);
       setError(e.message);
-      //cleanupPolling();
+      cleanupPolling();
       if (onError) onError(e);
     }
   };
@@ -119,14 +119,14 @@ const PaystackPay = ({
         await pollRef.current.resume();
       }
     } catch (e) {
-      //if (isCancelledRef.current) return;
+      if (isCancelledRef.current) return;
       setProcessing(false);
       setError(e.message);
       if (onError) onError(e);
     }
   };
 
-  /*const handleCancel = () => {
+  const handleCancel = () => {
     isCancelledRef.current = true;
     cleanupPolling();
     setProcessing(false);
@@ -135,7 +135,7 @@ const PaystackPay = ({
     setError(null);
     setOtp('');
     if (onError) onError({ message: 'Payment cancelled by user' });
-  };*/
+  };
 
   return (
     <div className='mpesa-form'>
@@ -151,7 +151,7 @@ const PaystackPay = ({
         </div>
       )*/}
 
-      {!awaitingOtp /*&& step === 0*/ && (
+      {!awaitingOtp && step === 0 && (
         <>
           <label className='input-label'>Phone Number</label>
           <div className='input-group'>
@@ -163,7 +163,7 @@ const PaystackPay = ({
               onChange={(e) => setPhone(formatPhone(e.target.value))}
               className='input-field'
               maxLength={10}
-            //disabled={processing}
+              disabled={processing}
             />
           </div>
           <p className='input-hint'>Enter your M-Pesa registered number</p>
@@ -198,46 +198,46 @@ const PaystackPay = ({
           />
           <p className='input-hint'>A one-time code was sent to your phone to authorize this payment.</p>
 
-          {/*<div className='otp-actions'>*/}
-          <button
-            className='btn pay-btn'
-            onClick={handleSubmitOtp}
-            disabled={processing}//{processing || !otp}
-          >
-            {processing ? (
-              <span className='spinner'>Verifying...</span>
-            ) : (
-              <>
-                <FiSmartphone /> Submit OTP
-              </>
-            )}
-          </button>
-          {/*<button
+          <div className='otp-actions'>
+            <button
+              className='btn pay-btn'
+              onClick={handleSubmitOtp}
+              disabled={processing || !otp}
+            >
+              {processing ? (
+                <span className='spinner'>Verifying...</span>
+              ) : (
+                <>
+                  <FiSmartphone /> Submit OTP
+                </>
+              )}
+            </button>
+            <button
               className='btn cancel-btn'
               onClick={handleCancel}
               disabled={processing}
             >
               Cancel
-            </button>*/}
-          {/*</div>*/}
-          {/*<p className='resend-hint'>
+            </button>
+          </div>
+          <p className='resend-hint'>
             Didn't receive code?{' '}
             <button onClick={handleMpesa} className='resend-btn'>
               Resend OTP
             </button>
-          </p>*/}
+          </p>
         </>
       )}
 
-      {/*step === 1 && !awaitingOtp && (
+      {step === 1 && !awaitingOtp && (
         <div className='processing-indicator'>
           <div className='processing-spinner-small'></div>
-          <p>Processing your payment...</p>
-          <button onClick={handleCancel} className='cancel-btn small'>
+          <p>Check your phone—enter your M-Pesa PIN to finish paying KES {plan.price}.</p>
+          {/*<button onClick={handleCancel} className='cancel-btn small btn'>
             Cancel
-          </button>
+          </button>*/}
         </div>
-      )*/}
+      )}
     </div>
   );
 };
