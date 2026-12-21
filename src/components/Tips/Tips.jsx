@@ -94,7 +94,7 @@ export default function Tips() {
 
     //console.log(daysElapsed); // 327 (for Nov 23, 2026)
 
-    for (let i = 0; i < daysElapsed; i++) {
+    for (let i = 0; i < /*daysElapsed*/ 7; i++) {
       const d = new Date(today);
       d.setDate(d.getDate() - i);
       const y = d.getFullYear();
