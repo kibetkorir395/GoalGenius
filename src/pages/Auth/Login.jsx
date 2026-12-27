@@ -24,16 +24,19 @@ export const Login = () => {
   const handleLogin = (e) => {
     e.preventDefault();
     if (email && password) {
+      setProcessing(true);
       const refreshUser = async (email) => {
         await getUser(email, setUser);
       };
       signInUser(email, password, setNotification, navigate, from, refreshUser, location.state); // Pass navigate
+      setProcessing(true);
     } else {
       setNotification({
         isVisible: true,
         type: 'warning',
         message: "You have entered an invalid email address!",
       });
+      setProcessing(false);
     };
   }
 
@@ -113,8 +116,8 @@ export const Login = () => {
                   Forgot password?
                 </button>
               </div>
-              <button type="submit" className="btn">
-                <FiLogIn /> Sign In
+              <button type="submit" className="btn" disabled={processing}>
+                <FiLogIn /> {processing ? 'Signing In...' : 'Sign In'}
               </button>
             </form>
             <p className="auth-footer">

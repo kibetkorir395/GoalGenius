@@ -37,6 +37,7 @@ export const Register = () => {
         type: 'warning',
         message: "Please fill in all fields!",
       });
+      setProcessing(false);
     }
   }
 
